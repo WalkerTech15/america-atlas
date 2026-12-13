@@ -1,6 +1,6 @@
 # America Atlas — Roadmap
 
-All phases below are planned. No phase beyond the initial static foundation is complete.
+The static foundation and interactive state map are implemented. Phases 3–8 are planned.
 
 ## Phase 1 — Repository and application foundation
 
