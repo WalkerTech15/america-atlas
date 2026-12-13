@@ -107,3 +107,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before openin
 ## License
 
 The project is released under the MIT License. See [LICENSE](LICENSE). The copyright holder is identified as `WalkerTech15`, the GitHub account under which this repository was created.
+
+### Dashboard map sources
+
+The optional relief layer uses [Natural Earth I with shaded relief and water, 1:50m](https://naturalearth.s3.amazonaws.com/50m_raster/NE1_50M_SR_W.zip) (public domain). Reprojected with GDAL to Web Mercator, cropped to 180°W–50°W and 10°N–75°N, and exported as JPEG. Coverage ends at the antimeridian. This is illustrative terrain. The 2023 Census polygons remain the selection layer. Label anchors in data/labels.json use OGR PointOnSurface on each state's largest polygon, rounded to three decimals.
