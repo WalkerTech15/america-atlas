@@ -1,1 +1,5 @@
-/* Reserved for historical timeline and layer styling. */
+#history { grid-column:1/-1; padding:16px 3%; min-height:15dvh }
+#history h2 { display:inline-block; border:none; margin-right:4vw }
+#history small { display:inline }
+.track { display:flex; justify-content:space-between; margin:14px 1% 0; border-top:2px solid #879cb5; font-weight:bold; color:#b5c8da }
+.track span:before { content:""; display:block; margin:-7px auto 10px; width:8px; height:8px; border:2px solid #b2dbff; background:#092340; border-radius:50% }

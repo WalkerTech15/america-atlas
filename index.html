@@ -13,26 +13,23 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="./" aria-label="America Atlas home">America Atlas</a>
-    <p class="tagline">Explore America's Past, Present and Future.</p>
-  </header>
-  <main id="main-content">
-    <section class="intro" aria-labelledby="intro-title">
-      <p class="eyebrow">A living map of the United States</p>
-      <h1 id="intro-title">America, across time and place.</h1>
-      <p class="intro-copy">Explore the boundaries of all 50 states. Select a state on the map or choose one from the list.</p>
-    </section>
-    <section class="atlas" aria-label="United States map">
-      <div class="atlas-tools">
-        <label for="state">State</label>
-        <select id="state">
+<header>
+  <a class="brand" href="./"><svg viewBox="0 0 100 70" aria-hidden="true"><path fill="currentColor" d="M0 2L39 17 48 30 55 19 66 18 72 24 61 24 58 32 76 14 100 3 88 18 72 25 87 23 75 33 59 39 69 56 49 49 33 63 40 42 21 35 12 26 31 30 9 19Z"/></svg>
+  <span>America Atlas<small>Explore America’s Past, Present and Future.</small></span></a>
+  <nav><a href="#atlas">◎ &nbsp; Explore</a><a href="#history">History</a><a href="#weather">Weather</a><a href="#states">States</a></nav>
+  <form role="search"><input type="search" placeholder="Search for a state or code…" aria-label="Search states" list="names" required><datalist id="names"></datalist></form>
+</header>
+<main>
+  <aside id="states">
+    <h2>◈ &nbsp; Map &amp; Layers</h2>
+    <label for="state">Select a state</label>
+    <select id="state">
           <option value="">United States overview</option>
           <option value="AL" data-fips="01">Alabama</option>
           <option value="AK" data-fips="02">Alaska</option>
           <option value="AZ" data-fips="04">Arizona</option>
           <option value="AR" data-fips="05">Arkansas</option>
-          <option value="CA" data-fips="06">California</option>
+          <option value="CA" selected data-fips="06">California</option>
           <option value="CO" data-fips="08">Colorado</option>
           <option value="CT" data-fips="09">Connecticut</option>
           <option value="DE" data-fips="10">Delaware</option>
@@ -79,18 +76,37 @@
           <option value="WI" data-fips="55">Wisconsin</option>
           <option value="WY" data-fips="56">Wyoming</option>
         </select>
-        <output id="detail" for="state">50 states</output>
-      </div>
-      <p id="app-status" role="status">Loading map…</p>
-      <div id="map" aria-label="Interactive state boundaries"></div>
-      <p class="credit">Boundaries · <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">U.S. Census Bureau</a>, 2023 (1:20 million). Map rendered with <a href="https://maplibre.org/">MapLibre</a>.</p>
-    </section>
-    <section class="feature-grid" aria-label="Project areas">
-      <article class="feature-card"><h2>Historical America</h2><p>Explore territorial change, treaties, conflicts, and historical places through sourced map layers and timelines.</p><span class="feature-state">Planned</span></article>
-      <article class="feature-card"><h2>Modern America</h2><p>Discover state and city profiles, geography, landmarks, and carefully attributed public data.</p><span class="feature-state">Planned</span></article>
-      <article class="feature-card"><h2>Weather &amp; daylight</h2><p>Connect forecasts with local solar time and an accessible day/night map view.</p><span class="feature-state">Planned</span></article>
-    </section>
-  </main>
-  <footer class="site-footer"><p>America Atlas is an independent educational project. Sources and attribution will accompany published data.</p></footer>
+    <fieldset disabled>
+      <legend>Map layers</legend>
+      <label><input type="checkbox" id="borders" checked>State boundaries</label>
+      <label><input type="checkbox" id="labels" checked>State labels</label>
+      <label><input type="checkbox" id="relief" checked>Terrain &amp; relief</label>
+      <button id="zoom">Zoom to state</button>
+      <button id="reset">United States overview</button>
+    </fieldset>
+    <h2>Historical Controls</h2>
+    <small>Planned layers</small>
+    <ul><li>Territorial acquisitions</li><li>Wars &amp; conflicts</li><li>Treaties</li><li>Statehood</li></ul>
+  </aside>
+  <section id="atlas" aria-label="United States map">
+    <div id="map" aria-label="Interactive state boundaries"></div>
+    <p id="app-status" role="status">Loading map…</p>
+    <div class="credit">Boundaries · <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">U.S. Census Bureau</a>, 2023 (1:20 million). Map rendered with <a href="https://maplibre.org/">MapLibre</a>. Relief · <a href="https://www.naturalearthdata.com/">Natural Earth</a></div>
+  </section>
+  <div class="rail">
+    <article aria-live="polite">
+      <div class="banner"><h1>California</h1><small>United States</small></div>
+      <h2 id="overview">State overview</h2>
+      <dl><dt>Postal code</dt><dd id="code"></dd><dt>State FIPS</dt><dd id="fips"></dd><dt>Boundaries</dt><dd>2023 Census</dd><dt>Source scale</dt><dd>1 : 20 million</dd></dl>
+    </article>
+    <article id="weather"><h2>☼ &nbsp; Weather</h2>
+      <div class="forecast"><span aria-hidden="true">☀</span><div>Forecast preview<small>Weather data unavailable</small></div></div>
+      <dl><dt>Humidity</dt><dd>—</dd><dt>Wind</dt><dd>—</dd><dt>Precipitation</dt><dd>—</dd></dl>
+    </article>
+  </div>
+  <section id="history"><h2>The United States: A Historical Journey</h2><small>Timeline preview · Historical layers coming soon</small>
+    <div class="track" aria-hidden="true"><span>1775</span><span>1800</span><span>1825</span><span>1850</span><span>1875</span><span>1900</span><span>1925</span><span>1950</span><span>1975</span><span>2000</span><span>2025</span></div>
+  </section>
+</main>
 </body>
 </html>

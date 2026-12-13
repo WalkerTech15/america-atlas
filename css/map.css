@@ -1,7 +1,13 @@
-.atlas { margin-bottom: 3rem; }
-.atlas-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
-.atlas-tools label { font-weight: 700; }
-.atlas-tools select { font: inherit; max-width: 100%; padding: .65rem; }
-#map { height: clamp(320px, 55vh, 620px); border-radius: 12px; }
-#app-status, .credit { color: var(--color-muted); font-size: .9rem; }
-.intro { padding-block: 2.5rem 1rem; }
+#atlas { position:relative; overflow:hidden }
+#map { position:absolute; inset:0 }
+#app-status,.credit { position:absolute; background:#061320df; padding:6px; border-radius:5px }
+#app-status { top:40%; left:10%; right:10%; text-align:center }
+.credit { bottom:0; right:0; font-size:11px; max-width:75% }
+.credit a { text-decoration:underline }
+.label { pointer-events:none; font:bold 12px Arial; text-shadow:0 1px 3px black,0 0 3px black }
+.maplibregl-ctrl-group { filter:invert(94%) }
+.maplibregl-ctrl-group button { margin:0; border-radius:0 }
+.maplibregl-ctrl-group button:enabled { background:transparent; box-shadow:none }
+.label { text-transform:uppercase; text-align:center; max-width:82px }
+.maplibregl-ctrl-scale { color:#07111d }
+#map canvas { filter:brightness(.79) contrast(1.14) }

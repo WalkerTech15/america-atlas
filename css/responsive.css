@@ -1,9 +1,23 @@
-@media (max-width: 700px) {
-  .site-header { align-items: flex-start; flex-direction: column; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .feature-card { min-height: 0; }
+@media(max-width:1050px) {
+  header { flex-wrap:wrap }
+  nav { gap:0 }
+  .brand small { display:none }
+  main { grid-template-columns:225px 1fr; grid-template-rows:auto }
+  .rail { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+@media(max-width:760px) {
+  header { padding:12px; gap:10px }
+  .brand svg { width:38px }
+  nav { width:100%; justify-content:space-between }
+  nav a { font-size:14px; padding:8px }
+  form { width:100% }
+  main,.rail { display:flex; flex-direction:column }
+  #atlas { order:-1; height:55vw; min-height:310px }
+  aside,.rail { overflow:visible }
+  aside h2:nth-of-type(2),aside small,aside ul,.track span:nth-child(even) { display:none }
+  fieldset { margin-bottom:0; padding:0; border:0 }
+  .track { margin:24px 0 10px; font-size:12px }
+  #history small { display:block }
+  .credit { font-size:10px }
+  .label { font-size:10px }
 }
