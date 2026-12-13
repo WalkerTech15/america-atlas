@@ -1,1 +1,7 @@
-/* Reserved for map layout and controls when the map is implemented. */
+.atlas { margin-bottom: 3rem; }
+.atlas-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.atlas-tools label { font-weight: 700; }
+.atlas-tools select { font: inherit; max-width: 100%; padding: .65rem; }
+#map { height: clamp(320px, 55vh, 620px); border-radius: 12px; }
+#app-status, .credit { color: var(--color-muted); font-size: .9rem; }
+.intro { padding-block: 2.5rem 1rem; }

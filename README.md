@@ -4,7 +4,7 @@
 
 America Atlas is an interactive digital atlas of the United States, designed to connect historical geography with modern places, public information, weather, and the changing light of day.
 
-> **Project status:** Foundation. The repository currently contains a small static landing page and project documentation. Map rendering, historical layers, state and city profiles, weather, and day/night visualization are planned; they are not implemented yet.
+> **Project status:** The interactive state map is available through the static site. Historical exploration, weather, and detailed profiles remain planned.
 
 ## Contents
 
@@ -35,18 +35,18 @@ The project aims to make geographic context understandable, keep historical clai
 | Capability | Status |
 | --- | --- |
 | Semantic landing page and responsive foundation | Implemented |
-| Interactive MapLibre map and state boundaries | Planned |
+| Interactive MapLibre map and state boundaries | Implemented |
 | Historical map layers and timeline | Planned |
 | State and city profiles | Planned |
 | Open-Meteo weather | Planned |
 | SunCalc day/night calculations and city illumination | Planned |
-| Verified historical and geographic datasets | Not yet included |
+| Sourced modern state boundaries | Included |
 
-No historical or geographical dataset is bundled in this initial foundation.
+The state selector covers all 50 states, including Alaska and Hawaii.
 
 ## Technology
 
-The intended stack is HTML5, CSS3, vanilla JavaScript (ES modules), JSON, and GeoJSON. MapLibre GL JS will provide interactive WebGL maps; Open-Meteo is the planned weather source; SunCalc is the planned solar-position library. These runtime integrations are **not yet installed or active**. The project currently has no package manager or build step.
+The site uses HTML, CSS, vanilla JavaScript modules and GeoJSON. A pinned local copy of MapLibre GL JS 5.6.1 renders the map. No build step is required.
 
 ## Architecture and structure
 
@@ -86,7 +86,7 @@ There is no API key or runtime configuration in the initial foundation. Do not a
 
 ## Data sources and attribution
 
-No external dataset, map tile, or image is currently included. Before publishing data, document its provider, source URL, license, attribution text, date/version, geographic and temporal coverage, and any transformations. Historical boundaries and Indigenous territories require careful sourcing and context; do not imply that a boundary is definitive or timeless. Keep historical and present-day geographies distinct. See [CONTRIBUTING.md](CONTRIBUTING.md) for data contribution expectations.
+The basemap uses the public-domain [2023 U.S. Census Bureau cartographic state boundaries, 1:20 million](https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_20m.zip). These generalized polygons are for national-scale display. The shapefile was filtered to the 50 states, reprojected to WGS84 and exported as RFC 7946 GeoJSON at four decimal places. The selector uses the same state names, postal codes and FIPS identifiers. No external tiles are requested. [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js/tree/v5.6.1) is distributed under its [bundled license](assets/maplibre/LICENSE.txt).
 
 ## Performance
 
